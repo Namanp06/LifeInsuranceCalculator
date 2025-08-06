@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Term Insurance Premium Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            font-weight: 300;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 25px;
+            padding: 30px;
+        }
+        
+        .input-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .wealth-section {
+            background: #fff8e1;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .results-section {
+            background: #f1f8ff;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .section-title {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            transform: scale(1.2);
+        }
+        
+        .wealth-goal {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .wealth-goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .year-label {
+            font-weight: bold;
+            color: #e65100;
+            font-size: 1.1em;
+        }
+        
+        .rollover-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .rollover-option input[type="checkbox"] {
+            transform: scale(1.2);
+        }
+        
+        .wealth-summary {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .wealth-summary h3 {
+            margin: 0 0 10px 0;
+        }
+        
+        .total-wealth {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+        
+        .result-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+        
+        .premium-amount {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #27ae60;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .breakdown-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .breakdown-table th,
+        .breakdown-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .breakdown-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .breakdown-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .risk-indicator {
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        
+        .risk-low {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .risk-medium {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .risk-high {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .info-box {
+            background: #e8f4fd;
+            border: 1px solid #bee5eb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .info-box h4 {
+            margin-top: 0;
+            color: #0c5460;
+        }
+        
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .premium-amount {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ Term Insurance + Wealth Creation Calculator</h1>
+            <p>Complete Financial Planning Solution</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="input-section">
+                <h2 class="section-title">Personal Information</h2>
+                
+                <div class="form-group">
+                    <label for="age">Age (years)</label>
+                    <input type="number" id="age" min="18" max="80" value="30">
+                </div>
+                
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="income">Annual Income (₹)</label>
+                    <input type="number" id="income" min="0" value="800000" step="50000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="savings">Annual Savings (₹)</label>
+                    <input type="number" id="savings" min="0" value="120000" step="10000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cover">Life Cover Required (₹)</label>
+                    <input type="number" id="cover" min="100000" value="5000000" step="100000">
+                </div>
+                
+                <div class="form-group">
+                    <label>Lifestyle Factors</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="smoking">
+                            <label for="smoking">Smoking</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="drinking">
+                            <label for="drinking">Regular Drinking</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="wealth-section">
+                <h2 class="section-title">💰 Wealth Creation Goals</h2>
+                
+                <div class="form-group">
+                    <label for="returnRate">Expected Return Rate (%)</label>
+                    <input type="number" id="returnRate" min="1" max="20" value="8" step="0.5">
+                </div>
+                
+                <div class="form-group">
+                    <label for="exitYear">Planned Exit Year (Optional)</label>
+                    <select id="exitYear">
+                        <option value="">No Early Exit</option>
+                        <option value="1">Exit after Year 1</option>
+                        <option value="2">Exit after Year 2</option>
+                        <option value="3">Exit after Year 3</option>
+                        <option value="4">Exit after Year 4</option>
+                        <option value="5">Exit after Year 5</option>
+                        <option value="6">Exit after Year 6</option>
+                        <option value="7">Exit after Year 7</option>
+                        <option value="8">Exit after Year 8</option>
+                        <option value="9">Exit after Year 9</option>
+                    </select>
+                </div>
+                
+                <div class="wealth-goal">
+                    <div class="wealth-goal-header">
+                        <span class="year-label">Year 1</span>
+                    </div>
+                    <label>Target Amount (₹)</label>
+                    <input type="number" id="goal1" value="100000" step="10000" min="0">
+                    <div class="rollover-option">
+                        <input type="checkbox" id="rollover1">
+                        <label for="rollover1">Skip withdrawal (rollover to next milestone)</label>
+                    </div>
+                </div>
+                
+                <div class="wealth-goal">
+                    <div class="wealth-goal-header">
+                        <span class="year-label">Year 3</span>
+                    </div>
+                    <label>Target Amount (₹)</label>
+                    <input type="number" id="goal3" value="250000" step="10000" min="0">
+                    <div class="rollover-option">
+                        <input type="checkbox" id="rollover3">
+                        <label for="rollover3">Skip withdrawal (rollover to next milestone)</label>
+                    </div>
+                </div>
+                
+                <div class="wealth-goal">
+                    <div class="wealth-goal-header">
+                        <span class="year-label">Year 5</span>
+                    </div>
+                    <label>Target Amount (₹)</label>
+                    <input type="number" id="goal5" value="600000" step="10000" min="0">
+                    <div class="rollover-option">
+                        <input type="checkbox" id="rollover5">
+                        <label for="rollover5">Skip withdrawal (rollover to next milestone)</label>
+                    </div>
+                </div>
+                
+                <div class="wealth-goal">
+                    <div class="wealth-goal-header">
+                        <span class="year-label">Year 7</span>
+                    </div>
+                    <label>Target Amount (₹)</label>
+                    <input type="number" id="goal7" value="1000000" step="10000" min="0">
+                    <div class="rollover-option">
+                        <input type="checkbox" id="rollover7">
+                        <label for="rollover7">Skip withdrawal (rollover to next milestone)</label>
+                    </div>
+                </div>
+                
+                <div class="wealth-goal">
+                    <div class="wealth-goal-header">
+                        <span class="year-label">Year 10</span>
+                    </div>
+                    <label>Target Amount (₹)</label>
+                    <input type="number" id="goal10" value="2500000" step="10000" min="0">
+                    <div class="rollover-option">
+                        <input type="checkbox" id="rollover10">
+                        <label for="rollover10">Skip withdrawal (final accumulation)</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <h2 class="section-title">Premium Calculation</h2>
+                
+                <div class="wealth-summary">
+                    <h3>💎 Total Wealth Premium</h3>
+                    <div class="total-wealth" id="wealthPremiumDisplay">₹ 45,280</div>
+                    <div>Annual Investment Required</div>
+                </div>
+                
+                <div class="result-card">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <div class="premium-amount" id="insurancePremiumDisplay">₹ 1,245</div>
+                        <strong>Insurance Premium (Annual)</strong>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #e8f5e8; border-radius: 8px; margin-bottom: 15px;">
+                        <div style="font-size: 1.5em; font-weight: bold; color: #27ae60;" id="totalPremiumDisplay">₹ 46,525</div>
+                        <strong>Total Combined Premium (Annual)</strong>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                        <div style="font-size: 1.8em; font-weight: bold; color: #2980b9;" id="monthlyAmountDisplay">₹ 3,877</div>
+                        <strong>Monthly Installment</strong>
+                    </div>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <div id="riskCategory" class="risk-indicator risk-low">Low Risk</div>
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <h4>Premium Breakdown</h4>
+                    <table class="breakdown-table">
+                        <tr>
+                            <th>Component</th>
+                            <th>Amount</th>
+                            <th>Details</th>
+                        </tr>
+                        <tbody id="breakdownTable">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="result-card">
+                    <h4>📈 Wealth Goals Summary</h4>
+                    <table class="breakdown-table">
+                        <tr>
+                            <th>Year</th>
+                            <th>Target</th>
+                            <th>Annual Investment</th>
+                            <th>Status</th>
+                        </tr>
+                        <tbody id="wealthBreakdown">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="result-card">
+                    <h4>💰 Year-by-Year Wealth Accumulation</h4>
+                    <table class="breakdown-table">
+                        <tr>
+                            <th>Year</th>
+                            <th>SIP Paid</th>
+                            <th>Interest Earned</th>
+                            <th>Total Value</th>
+                            <th>Milestone Action</th>
+                        </tr>
+                        <tbody id="yearByYearBreakdown">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="result-card" id="exitAnalysis" style="display: none;">
+                    <h4>🚪 Exit Analysis</h4>
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <strong>Exit Impact:</strong>
+                        <div id="exitSummary"></div>
+                    </div>
+                    <table class="breakdown-table">
+                        <tr>
+                            <th>Component</th>
+                            <th>Amount</th>
+                            <th>Details</th>
+                        </tr>
+                        <tbody id="exitBreakdown">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="info-box">
+                    <h4>💡 Calculation Methodology</h4>
+                    <p><strong>Insurance:</strong> ₹0.25 per ₹1000 + risk factors</p>
+                    <p><strong>Wealth Creation:</strong> Annual SIP amount to reach future goals at given return rate</p>
+                    <p><strong>Formula:</strong> Annual SIP = Goal ÷ [((1+r)^n - 1) ÷ r]</p>
+                    <p><strong>Example:</strong> ₹10L in 10 years at 8% = ₹69,029/year SIP</p>
+                    <p><strong>Total Premium:</strong> Insurance + Annual SIP requirement</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base premium calculation parameters
+        const BASE_RATE_PER_1000 = 0.25;
+        const GENDER_MULTIPLIERS = { male: 1.15, female: 1.0 };
+        const LIFESTYLE_MULTIPLIERS = { smoking: 1.8, drinking: 1.15 };
+        
+        // Age-based risk factors
+        function getAgeFactor(age) {
+            if (age <= 25) return 0.7;
+            if (age <= 30) return 1.0;
+            if (age <= 35) return 1.2;
+            if (age <= 40) return 1.4;
+            if (age <= 45) return 1.7;
+            if (age <= 50) return 2.1;
+            if (age <= 55) return 2.6;
+            if (age <= 60) return 3.2;
+            if (age <= 65) return 4.0;
+            return 5.5;
+        }
+        
+        // Income adequacy factor
+        function getIncomeAdequacyFactor(cover, income) {
+            if (income === 0) return 1.2;
+            const ratio = cover / income;
+            if (ratio <= 10) return 1.0;
+            if (ratio <= 15) return 1.05;
+            if (ratio <= 20) return 1.1;
+            if (ratio <= 25) return 1.2;
+            return 1.3;
+        }
+        
+        // Savings adequacy factor
+        function getSavingsAdequacyFactor(cover, savings) {
+            if (savings === 0) return 1.02;
+            const savingsRatio = savings / cover;
+            if (savingsRatio >= 0.2) return 0.98;
+            if (savingsRatio >= 0.1) return 0.99;
+            return 1.0;
+        }
+        
+        // Calculate comprehensive wealth tracking with transparency
+        function calculateWealthPremium() {
+            const returnRate = parseFloat(document.getElementById('returnRate').value) / 100;
+            const exitYear = parseInt(document.getElementById('exitYear').value) || null;
+            
+            const goals = [
+                { year: 1, amount: parseInt(document.getElementById('goal1').value) || 0, rollover: document.getElementById('rollover1').checked },
+                { year: 3, amount: parseInt(document.getElementById('goal3').value) || 0, rollover: document.getElementById('rollover3').checked },
+                { year: 5, amount: parseInt(document.getElementById('goal5').value) || 0, rollover: document.getElementById('rollover5').checked },
+                { year: 7, amount: parseInt(document.getElementById('goal7').value) || 0, rollover: document.getElementById('rollover7').checked },
+                { year: 10, amount: parseInt(document.getElementById('goal10').value) || 0, rollover: document.getElementById('rollover10').checked }
+            ];
+            
+            // Calculate total annual investment needed (remains constant)
+            let totalAnnualInvestment = 0;
+            let adjustedGoals = [];
+            let accumulatedRollover = 0;
+            
+            // First pass: Calculate adjusted goals with rollovers
+            goals.forEach((goal, index) => {
+                let effectiveAmount = goal.amount;
+                if (index > 0) {
+                    effectiveAmount += accumulatedRollover;
+                }
+                
+                if (goal.rollover) {
+                    accumulatedRollover += effectiveAmount;
+                    adjustedGoals.push({
+                        ...goal,
+                        effectiveAmount: effectiveAmount,
+                        annualInvestment: 0
+                    });
+                } else {
+                    if (effectiveAmount > 0) {
+                        const futureValueFactor = (Math.pow(1 + returnRate, goal.year) - 1) / returnRate;
+                        const annualInvestmentNeeded = effectiveAmount / futureValueFactor;
+                        totalAnnualInvestment += annualInvestmentNeeded;
+                        adjustedGoals.push({
+                            ...goal,
+                            effectiveAmount: effectiveAmount,
+                            annualInvestment: annualInvestmentNeeded
+                        });
+                    }
+                    accumulatedRollover = 0;
+                }
+            });
+            
+            // Calculate year-by-year accumulation
+            const yearlyBreakdown = calculateYearByYear(totalAnnualInvestment, returnRate, adjustedGoals, exitYear);
+            
+            // Calculate exit analysis if applicable
+            const exitAnalysis = exitYear ? calculateExitAnalysis(totalAnnualInvestment, returnRate, adjustedGoals, exitYear) : null;
+            
+            return { 
+                totalPV: totalAnnualInvestment, 
+                wealthBreakdown: adjustedGoals,
+                yearlyBreakdown: yearlyBreakdown,
+                exitAnalysis: exitAnalysis
+            };
+        }
+        
+        function calculateYearByYear(annualSIP, returnRate, goals, exitYear) {
+            let yearlyData = [];
+            let cumulativeValue = 0;
+            let totalSIPPaid = 0;
+            
+            for (let year = 1; year <= 10; year++) {
+                // Add annual SIP
+                if (!exitYear || year <= exitYear) {
+                    totalSIPPaid += annualSIP;
+                    cumulativeValue += annualSIP;
+                }
+                
+                // Add interest on accumulated amount
+                if (cumulativeValue > 0) {
+                    const interestEarned = (cumulativeValue - annualSIP) * returnRate;
+                    cumulativeValue += interestEarned;
+                    
+                    // Check for milestone withdrawals
+                    const milestone = goals.find(g => g.year === year && !g.rollover);
+                    let milestoneAction = 'Continue Investment';
+                    let withdrawalAmount = 0;
+                    
+                    if (milestone && milestone.effectiveAmount > 0) {
+                        withdrawalAmount = milestone.effectiveAmount;
+                        cumulativeValue -= withdrawalAmount;
+                        milestoneAction = `Withdraw ₹${withdrawalAmount.toLocaleString('en-IN')}`;
+                    } else if (goals.find(g => g.year === year && g.rollover)) {
+                        milestoneAction = 'Rollover to Next Goal';
+                    }
+                    
+                    // Handle exit scenario
+                    if (exitYear && year === exitYear) {
+                        milestoneAction = `EXIT: Get ₹${totalSIPPaid.toLocaleString('en-IN')} (Principal Only)`;
+                        const interestLoss = cumulativeValue + withdrawalAmount - totalSIPPaid;
+                        milestoneAction += `, Lose ₹${interestLoss.toLocaleString('en-IN')} interest`;
+                        cumulativeValue = 0; // Reset for future calculations
+                    }
+                    
+                    yearlyData.push({
+                        year: year,
+                        sipPaid: year <= (exitYear || 10) ? annualSIP : 0,
+                        cumulativeSIP: totalSIPPaid,
+                        interestEarned: interestEarned,
+                        totalValue: cumulativeValue + withdrawalAmount,
+                        milestoneAction: milestoneAction
+                    });
+                } else {
+                    yearlyData.push({
+                        year: year,
+                        sipPaid: 0,
+                        cumulativeSIP: totalSIPPaid,
+                        interestEarned: 0,
+                        totalValue: 0,
+                        milestoneAction: 'No Investment (Post Exit)'
+                    });
+                }
+            }
+            
+            return yearlyData;
+        }
+        
+        function calculateExitAnalysis(annualSIP, returnRate, goals, exitYear) {
+            const totalSIPTillExit = annualSIP * exitYear;
+            let portfolioValue = 0;
+            
+            // Calculate what the portfolio would be worth at exit
+            for (let year = 1; year <= exitYear; year++) {
+                portfolioValue += annualSIP;
+                if (year < exitYear) {
+                    portfolioValue *= (1 + returnRate);
+                }
+                
+                // Handle milestone withdrawals before exit
+                const milestone = goals.find(g => g.year === year && !g.rollover);
+                if (milestone && milestone.effectiveAmount > 0) {
+                    portfolioValue -= milestone.effectiveAmount;
+                }
+            }
+            
+            const interestLoss = Math.max(0, portfolioValue - totalSIPTillExit);
+            const remainingGoals = goals.filter(g => g.year > exitYear && !g.rollover);
+            const totalRemainingTargets = remainingGoals.reduce((sum, g) => sum + g.effectiveAmount, 0);
+            
+            // Redistribute remaining SIP equally among remaining goals
+            const remainingYears = 10 - exitYear;
+            const redistributedSIP = remainingYears > 0 ? (annualSIP * remainingYears) / remainingGoals.length : 0;
+            
+            return {
+                totalSIPPaid: totalSIPTillExit,
+                portfolioValue: portfolioValue,
+                principalReceived: totalSIPTillExit,
+                interestLoss: interestLoss,
+                remainingGoals: remainingGoals.length,
+                totalRemainingTargets: totalRemainingTargets,
+                redistributedBenefit: redistributedSIP * remainingGoals.length
+            };
+        }
+        
+        function calculatePremium() {
+            // Get input values with defaults
+            const age = parseInt(document.getElementById('age').value) || 30;
+            const gender = document.getElementById('gender').value;
+            const income = parseInt(document.getElementById('income').value) || 800000;
+            const savings = parseInt(document.getElementById('savings').value) || 120000;
+            const cover = parseInt(document.getElementById('cover').value) || 5000000;
+            const smoking = document.getElementById('smoking').checked;
+            const drinking = document.getElementById('drinking').checked;
+            
+            // Calculate insurance premium
+            const basePremium = (cover / 1000) * BASE_RATE_PER_1000;
+            const ageFactor = getAgeFactor(age);
+            const genderFactor = GENDER_MULTIPLIERS[gender];
+            const incomeAdequacyFactor = getIncomeAdequacyFactor(cover, income);
+            const savingsAdequacyFactor = getSavingsAdequacyFactor(cover, savings);
+            
+            let lifestyleFactor = 1.0;
+            if (smoking) lifestyleFactor *= LIFESTYLE_MULTIPLIERS.smoking;
+            if (drinking) lifestyleFactor *= LIFESTYLE_MULTIPLIERS.drinking;
+            
+            const insurancePremium = basePremium * ageFactor * genderFactor * incomeAdequacyFactor * savingsAdequacyFactor * lifestyleFactor;
+            
+            // Calculate wealth creation premium
+            const { totalPV: wealthPremium, wealthBreakdown, yearlyBreakdown, exitAnalysis } = calculateWealthPremium();
+            const totalPremium = insurancePremium + wealthPremium;
+            
+            // Update display
+            document.getElementById('insurancePremiumDisplay').textContent = `₹ ${Math.round(insurancePremium).toLocaleString('en-IN')}`;
+            document.getElementById('wealthPremiumDisplay').textContent = `₹ ${Math.round(wealthPremium).toLocaleString('en-IN')}`;
+            document.getElementById('totalPremiumDisplay').textContent = `₹ ${Math.round(totalPremium).toLocaleString('en-IN')}`;
+            
+            // Calculate and display monthly installment
+            const monthlyPremium = totalPremium / 12;
+            document.getElementById('monthlyAmountDisplay').textContent = `₹ ${Math.round(monthlyPremium).toLocaleString('en-IN')}`;
+            
+            // Risk category
+            let riskCategory = 'Low Risk';
+            let riskClass = 'risk-low';
+            const totalMultiplier = ageFactor * genderFactor * incomeAdequacyFactor * savingsAdequacyFactor * lifestyleFactor;
+            
+            if (totalMultiplier > 3) {
+                riskCategory = 'High Risk';
+                riskClass = 'risk-high';
+            } else if (totalMultiplier > 1.8) {
+                riskCategory = 'Medium Risk';
+                riskClass = 'risk-medium';
+            }
+            
+            const riskElement = document.getElementById('riskCategory');
+            riskElement.textContent = riskCategory;
+            riskElement.className = `risk-indicator ${riskClass}`;
+            
+            // Update all breakdown tables
+            updateBreakdownTable({
+                basePremium,
+                ageFactor,
+                genderFactor,
+                incomeAdequacyFactor,
+                savingsAdequacyFactor,
+                lifestyleFactor,
+                smoking,
+                drinking,
+                insurancePremium,
+                wealthPremium,
+                totalPremium
+            });
+            
+            updateWealthBreakdown(wealthBreakdown);
+            updateYearByYearBreakdown(yearlyBreakdown);
+            updateExitAnalysis(exitAnalysis);
+        }
+        
+        function updateBreakdownTable(factors) {
+            const tableBody = document.getElementById('breakdownTable');
+            tableBody.innerHTML = '';
+            
+            const rows = [
+                ['Insurance Premium', `₹${Math.round(factors.insurancePremium).toLocaleString('en-IN')}`, 'Life cover protection'],
+                ['Wealth Premium', `₹${Math.round(factors.wealthPremium).toLocaleString('en-IN')}`, 'Investment goals funding'],
+                ['Total Premium', `₹${Math.round(factors.totalPremium).toLocaleString('en-IN')}`, 'Combined annual payment'],
+                ['Age Factor', `×${factors.ageFactor.toFixed(2)}`, factors.ageFactor > 1 ? 'Increases with age' : 'Young age benefit'],
+                ['Gender Factor', `×${factors.genderFactor.toFixed(2)}`, factors.genderFactor > 1 ? 'Male surcharge' : 'Female rate'],
+                ['Lifestyle Factor', `×${factors.lifestyleFactor.toFixed(2)}`, getLifestyleDescription(factors.smoking, factors.drinking)]
+            ];
+            
+            rows.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td>`;
+                tableBody.appendChild(tr);
+            });
+        }
+        
+        function updateWealthBreakdown(wealthBreakdown) {
+            const tableBody = document.getElementById('wealthBreakdown');
+            tableBody.innerHTML = '';
+            
+            wealthBreakdown.forEach(goal => {
+                const tr = document.createElement('tr');
+                const investmentText = goal.annualInvestment > 0 ? `₹${Math.round(goal.annualInvestment).toLocaleString('en-IN')}` : '₹0';
+                const statusColor = goal.status === 'Active' ? '#27ae60' : '#e67e22';
+                const effectiveTarget = goal.effectiveAmount || goal.target;
+                
+                tr.innerHTML = `
+                    <td>Year ${goal.year}</td>
+                    <td>₹${effectiveTarget.toLocaleString('en-IN')}${goal.effectiveAmount !== goal.amount ? ` (${goal.amount.toLocaleString('en-IN')} + rollover)` : ''}</td>
+                    <td>${investmentText}</td>
+                    <td style="color: ${statusColor}; font-weight: bold;">${goal.status}</td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+        
+        function updateYearByYearBreakdown(yearlyBreakdown) {
+            const tableBody = document.getElementById('yearByYearBreakdown');
+            tableBody.innerHTML = '';
+            
+            yearlyBreakdown.forEach(year => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>Year ${year.year}</strong></td>
+                    <td>₹${Math.round(year.sipPaid).toLocaleString('en-IN')} <br><small>(Total: ₹${Math.round(year.cumulativeSIP).toLocaleString('en-IN')})</small></td>
+                    <td>₹${Math.round(year.interestEarned).toLocaleString('en-IN')}</td>
+                    <td><strong>₹${Math.round(year.totalValue).toLocaleString('en-IN')}</strong></td>
+                    <td style="font-size: 0.9em;">${year.milestoneAction}</td>
+                `;
+                
+                // Color coding for different scenarios
+                if (year.milestoneAction.includes('EXIT')) {
+                    tr.style.backgroundColor = '#ffebee';
+                } else if (year.milestoneAction.includes('Withdraw')) {
+                    tr.style.backgroundColor = '#e8f5e8';
+                } else if (year.milestoneAction.includes('Rollover')) {
+                    tr.style.backgroundColor = '#fff3e0';
+                }
+                
+                tableBody.appendChild(tr);
+            });
+        }
+        
+        function updateExitAnalysis(exitAnalysis) {
+            const exitCard = document.getElementById('exitAnalysis');
+            if (!exitAnalysis) {
+                exitCard.style.display = 'none';
+                return;
+            }
+            
+            exitCard.style.display = 'block';
+            
+            // Update summary
+            const exitSummary = document.getElementById('exitSummary');
+            exitSummary.innerHTML = `
+                You exit after paying ₹${exitAnalysis.totalSIPPaid.toLocaleString('en-IN')} and receive only principal amount. 
+                You lose ₹${exitAnalysis.interestLoss.toLocaleString('en-IN')} in accumulated interest.
+                ${exitAnalysis.remainingGoals > 0 ? `Remaining ${exitAnalysis.remainingGoals} goals get extra ₹${Math.round(exitAnalysis.redistributedBenefit).toLocaleString('en-IN')} benefit.` : ''}
+            `;
+            
+            // Update breakdown table
+            const tableBody = document.getElementById('exitBreakdown');
+            tableBody.innerHTML = '';
+            
+            const rows = [
+                ['Total SIP Paid', `₹${exitAnalysis.totalSIPPaid.toLocaleString('en-IN')}`, 'Your principal investment'],
+                ['Portfolio Value at Exit', `₹${Math.round(exitAnalysis.portfolioValue).toLocaleString('en-IN')}`, 'Principal + interest accumulated'],
+                ['Amount You Receive', `₹${exitAnalysis.principalReceived.toLocaleString('en-IN')}`, 'Principal only (company policy)'],
+                ['Interest Loss', `₹${exitAnalysis.interestLoss.toLocaleString('en-IN')}`, 'Growth forfeited due to early exit'],
+                ['Remaining Goals', exitAnalysis.remainingGoals, 'Goals that continue after your exit'],
+                ['Extra Benefit to Remaining Goals', `₹${Math.round(exitAnalysis.redistributedBenefit).toLocaleString('en-IN')}`, 'Your exit amount redistributed']
+            ];
+            
+            rows.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${row[0]}</td><td><strong>${row[1]}</strong></td><td>${row[2]}</td>`;
+                tableBody.appendChild(tr);
+            });
+        }
+        
+        function getLifestyleDescription(smoking, drinking) {
+            if (smoking && drinking) return 'Smoking + Drinking';
+            if (smoking) return 'Smoking surcharge';
+            if (drinking) return 'Drinking surcharge';
+            return 'No lifestyle risk';
+        }
+        
+        // Event listeners for all inputs
+        function setupEventListeners() {
+            // Personal information
+            document.getElementById('age').addEventListener('input', calculatePremium);
+            document.getElementById('gender').addEventListener('change', calculatePremium);
+            document.getElementById('income').addEventListener('input', calculatePremium);
+            document.getElementById('savings').addEventListener('input', calculatePremium);
+            document.getElementById('cover').addEventListener('input', calculatePremium);
+            document.getElementById('smoking').addEventListener('change', calculatePremium);
+            document.getElementById('drinking').addEventListener('change', calculatePremium);
+            
+            // Wealth creation inputs
+            document.getElementById('returnRate').addEventListener('input', calculatePremium);
+            document.getElementById('exitYear').addEventListener('change', calculatePremium);
+            document.getElementById('goal1').addEventListener('input', calculatePremium);
+            document.getElementById('goal3').addEventListener('input', calculatePremium);
+            document.getElementById('goal5').addEventListener('input', calculatePremium);
+            document.getElementById('goal7').addEventListener('input', calculatePremium);
+            document.getElementById('goal10').addEventListener('input', calculatePremium);
+            document.getElementById('rollover1').addEventListener('change', calculatePremium);
+            document.getElementById('rollover3').addEventListener('change', calculatePremium);
+            document.getElementById('rollover5').addEventListener('change', calculatePremium);
+            document.getElementById('rollover7').addEventListener('change', calculatePremium);
+            document.getElementById('rollover10').addEventListener('change', calculatePremium);
+        }
+        
+        // Initialize the calculator
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            calculatePremium();
+        });
+    </script>
+</body>
+</html>
